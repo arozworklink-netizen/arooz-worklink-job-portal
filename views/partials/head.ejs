@@ -26,11 +26,11 @@
           <span class="brand-tag">Saudi Arabia Recruitment</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="sr-only">Toggle navigation</span>
       </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation" data-nav>
         <div class="nav-links">
           <a href="/" class="<%= currentPath === '/' ? 'is-active' : '' %>">Home</a>
           <a href="/jobs" class="<%= currentPath && currentPath.startsWith('/jobs') ? 'is-active' : '' %>">All Jobs</a>

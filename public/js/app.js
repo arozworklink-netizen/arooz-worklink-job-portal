@@ -20,6 +20,13 @@
     });
   }
 
+  document.addEventListener('click', function (event) {
+    var close = event.target.closest ? event.target.closest('[data-dismiss-alert]') : null;
+    if (!close) return;
+    var alert = close.closest('.alert');
+    if (alert) alert.remove();
+  });
+
   var fileInputs = document.querySelectorAll('input[type="file"]');
   fileInputs.forEach(function (input) {
     input.addEventListener('change', function () {
