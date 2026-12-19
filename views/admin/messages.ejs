@@ -1,0 +1,62 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Contact Inbox</span>
+        <h1>Messages from the Contact Us page.</h1>
+        <p>Messages sent through the public contact form arrive here. Mark them read or delete them once handled.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/admin">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <% if (messages.length) { %>
+          <div class="message-list">
+            <% messages.forEach(function (m) { %>
+              <article class="panel message-card <%= m.status === 'new' ? 'message-new' : '' %>">
+                <div class="panel-head">
+                  <h2><%= m.subject %></h2>
+                  <span class="badge badge-<%= m.status === 'new' ? 'submitted' : 'closed' %>"><%= m.status === 'new' ? 'New' : 'Read' %></span>
+                </div>
+                <p class="message-meta">
+                  <strong><%= m.name %></strong>
+                  <span class="dot" aria-hidden="true">•</span>
+                  <a class="text-link" href="mailto:<%= m.email %>"><%= m.email %></a>
+                  <% if (m.phone) { %><span class="dot" aria-hidden="true">•</span><%= m.phone %><% } %>
+                  <span class="dot" aria-hidden="true">•</span><%= formatDateTime(m.created_at) %>
+                </p>
+                <p class="message-body"><%= m.message %></p>
+                <div class="row-actions">
+                  <form action="/admin/messages/<%= m.id %>/read" method="post" class="inline-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-small btn-outline" type="submit"><%= m.status === 'new' ? 'Mark as Read' : 'Mark as New' %></button>
+                  </form>
+                  <a class="btn btn-small btn-outline" href="mailto:<%= m.email %>?subject=<%= encodeURIComponent(`Re: ${m.subject}`) %>">Reply by Email</a>
+                  <form action="/admin/messages/<%= m.id %>/delete" method="post" class="inline-form" data-confirm="Delete the message from <%= m.name %>? This cannot be undone.">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-small btn-danger-outline" type="submit">Delete</button>
+                  </form>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="empty-state">
+            <h3>No contact messages yet</h3>
+            <p>When visitors send a message from the Contact Us page, it will appear here.</p>
+            <a class="btn btn-dark" href="/contact">Open Contact Form</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
