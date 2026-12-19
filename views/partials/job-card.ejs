@@ -1,0 +1,26 @@
+<article class="job-card">
+  <div class="job-card-top">
+    <span class="tag"><%= job.category %></span>
+    <span class="job-date"><%= formatDate(job.created_at) %></span>
+  </div>
+  <h3 class="job-card-title"><a href="/jobs/<%= job.id %>"><%= job.title %></a></h3>
+  <p class="job-card-company"><%= job.company_name %><span class="dot" aria-hidden="true">•</span><%= job.location %></p>
+  <dl class="job-card-meta">
+    <div>
+      <dt>Salary</dt>
+      <dd><%= salaryRange(job) %></dd>
+    </div>
+    <div>
+      <dt>Duty hours</dt>
+      <dd><%= job.duty_hours %></dd>
+    </div>
+    <div>
+      <dt>Work type</dt>
+      <dd><%= job.employment_type %> · <%= job.vacancies %> <%= Number(job.vacancies) === 1 ? 'vacancy' : 'vacancies' %></dd>
+    </div>
+  </dl>
+  <div class="job-card-foot">
+    <span class="status-pill status-open">Open</span>
+    <a class="job-card-link" href="/jobs/<%= job.id %>">View job <span aria-hidden="true">→</span></a>
+  </div>
+</article>

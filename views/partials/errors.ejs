@@ -1,0 +1,10 @@
+<% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+  <div class="form-errors" role="alert" aria-live="assertive">
+    <p class="form-errors-title">Please review the following:</p>
+    <ul>
+      <% errors.forEach(function (error) { %>
+        <li><%= error %></li>
+      <% }); %>
+    </ul>
+  </div>
+<% } %>
