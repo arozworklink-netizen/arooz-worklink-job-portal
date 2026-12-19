@@ -1,0 +1,80 @@
+<%- include('partials/head') %>
+
+<section class="page-hero page-hero-compact">
+  <div class="container">
+    <span class="eyebrow">All Jobs</span>
+    <h1>Find your next role in Saudi Arabia.</h1>
+    <p class="lead">Live vacancies from administrator-approved employers, with full salary, duty hours, housing, food and Iqama details on every listing.</p>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <form class="filter-form filter-form-card" action="/jobs" method="get" role="search">
+      <div class="field field-grow">
+        <label for="q">Keywords</label>
+        <input id="q" name="q" type="search" value="<%= q %>" placeholder="Job title, company or skill" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All categories</option>
+          <% categories.forEach(function (item) { %>
+            <option value="<%= item %>" <%= category === item ? 'selected' : '' %>><%= item %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" value="<%= location %>" placeholder="Riyadh, Jeddah, Dammam…" maxlength="80">
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-dark" type="submit">Search Jobs</button>
+        <% if (q || category || location) { %>
+          <a class="btn btn-ghost" href="/jobs">Clear</a>
+        <% } %>
+      </div>
+    </form>
+
+    <div class="results-bar">
+      <p><strong><%= total %></strong> <%= Number(total) === 1 ? 'vacancy' : 'vacancies' %> found<% if (q || category || location) { %> for your filters<% } %>.</p>
+      <p class="muted">Page <%= page %> of <%= totalPages %></p>
+    </div>
+
+    <% if (jobs.length) { %>
+      <div class="job-grid">
+        <% jobs.forEach(function (job) { %>
+          <%- include('partials/job-card', { job: job }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h3>No vacancies match your search</h3>
+        <p>Try broader keywords, another category, or clear the location filter. New approved vacancies are published regularly.</p>
+        <a class="btn btn-dark" href="/jobs">View All Jobs</a>
+      </div>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+      <nav class="pagination" aria-label="Job listing pages">
+        <% if (page > 1) { %>
+          <a class="btn btn-outline btn-small" href="<%= pageUrl(page - 1) %>">← Previous</a>
+        <% } %>
+        <div class="pagination-pages">
+          <% for (let n = 1; n <= totalPages; n++) { %>
+            <% if (n === page) { %>
+              <span class="page-current" aria-current="page"><%= n %></span>
+            <% } else { %>
+              <a href="<%= pageUrl(n) %>"><%= n %></a>
+            <% } %>
+          <% } %>
+        </div>
+        <% if (page < totalPages) { %>
+          <a class="btn btn-outline btn-small" href="<%= pageUrl(page + 1) %>">Next →</a>
+        <% } %>
+      </nav>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

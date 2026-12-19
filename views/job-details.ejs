@@ -1,0 +1,136 @@
+<%- include('partials/head') %>
+
+<section class="page-hero page-hero-compact">
+  <div class="container">
+    <a class="back-link" href="/jobs">← Back to All Jobs</a>
+    <div class="job-detail-heading">
+      <div>
+        <span class="tag tag-dark"><%= job.category %></span>
+        <h1><%= job.title %></h1>
+        <p class="job-detail-sub"><%= job.company_name %><span class="dot" aria-hidden="true">•</span><%= job.location %><span class="dot" aria-hidden="true">•</span><%= job.employment_type %></p>
+      </div>
+      <span class="status-pill <%= job.status === 'open' ? 'status-open' : 'status-closed' %>"><%= job.status === 'open' ? 'Open for applications' : 'Closed' %></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container detail-layout">
+    <div class="detail-main">
+      <article class="panel">
+        <h2>Vacancy overview</h2>
+        <dl class="detail-grid">
+          <div class="detail-item"><dt>Company</dt><dd><%= job.company_name %></dd></div>
+          <div class="detail-item"><dt>Position</dt><dd><%= job.title %></dd></div>
+          <div class="detail-item"><dt>Salary in SAR</dt><dd><%= salaryRange(job) %></dd></div>
+          <div class="detail-item"><dt>Duty Hours</dt><dd><%= job.duty_hours %></dd></div>
+          <div class="detail-item"><dt>Location</dt><dd><%= job.location %></dd></div>
+          <div class="detail-item"><dt>Accommodation</dt><dd><%= job.accommodation %></dd></div>
+          <div class="detail-item"><dt>Food</dt><dd><%= job.food %></dd></div>
+          <div class="detail-item"><dt>Iqama Requirements</dt><dd><%= job.iqama_requirement %></dd></div>
+        </dl>
+        <dl class="inline-meta">
+          <div><dt>Vacancies</dt><dd><%= job.vacancies %></dd></div>
+          <div><dt>Employment type</dt><dd><%= job.employment_type %></dd></div>
+          <div><dt>Posted</dt><dd><%= formatDate(job.created_at) %></dd></div>
+          <div><dt>Job reference</dt><dd>AW-<%= String(job.id).padStart(4, '0') %></dd></div>
+        </dl>
+      </article>
+
+      <article class="panel">
+        <h2>Job description</h2>
+        <div class="prose"><%= job.description %></div>
+      </article>
+
+      <% if (job.requirements) { %>
+        <article class="panel">
+          <h2>Requirements &amp; qualifications</h2>
+          <div class="prose"><%= job.requirements %></div>
+        </article>
+      <% } %>
+
+      <article class="panel">
+        <div class="company-head">
+          <div class="company-logo" aria-hidden="true"><%= String(job.company_name || 'C').trim().charAt(0).toUpperCase() %></div>
+          <div>
+            <span class="eyebrow eyebrow-tight">About the employer</span>
+            <h2><%= job.company_name %></h2>
+          </div>
+        </div>
+        <div class="prose"><%= job.company_description %></div>
+        <dl class="inline-meta">
+          <div><dt>Industry</dt><dd><%= job.industry %></dd></div>
+          <% if (job.company_size) { %><div><dt>Company size</dt><dd><%= job.company_size %></dd></div><% } %>
+          <div><dt>Based in</dt><dd><%= job.company_city %></dd></div>
+          <% if (job.website) { %><div><dt>Website</dt><dd><a class="text-link" href="<%= job.website %>" target="_blank" rel="noopener noreferrer nofollow"><%= job.website %></a></dd></div><% } %>
+        </dl>
+      </article>
+    </div>
+
+    <aside class="detail-side">
+      <div class="panel apply-panel">
+        <h2>Apply for this vacancy</h2>
+        <% if (job.status !== 'open') { %>
+          <p class="muted">This vacancy is closed and no longer accepts applications.</p>
+        <% } else if (!user) { %>
+          <p>Sign in with a job seeker account to apply. Your CV stays private and is shared only with this employer and portal administrators.</p>
+          <a class="btn btn-dark btn-block" href="/login?next=<%= encodeURIComponent('/jobs/' + job.id) %>">Login as Job Seeker</a>
+          <a class="btn btn-outline btn-block" href="/register?role=seeker">Create a Job Seeker Account</a>
+        <% } else if (user.role === 'seeker' && application) { %>
+          <p>You applied for this role on <strong><%= formatDate(application.created_at) %></strong>.</p>
+          <p class="apply-status-line"><span class="status-pill status-<%= application.status %>"><%= appStatusLabel(application.status) %></span></p>
+          <a class="btn btn-dark btn-block" href="/seeker/applications/<%= application.id %>">View Application &amp; Status</a>
+        <% } else if (user.role === 'seeker') { %>
+          <% if (profile && profile.cv_name) { %>
+            <p class="apply-cv-line"><span class="check-dot" aria-hidden="true">✓</span> Your CV on file: <strong><%= profile.cv_name %></strong></p>
+          <% } else { %>
+            <div class="notice notice-warn">Upload a PDF CV in your profile before applying for this vacancy.</div>
+          <% } %>
+          <form action="/jobs/<%= job.id %>/apply" method="post" class="stack-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="field">
+              <label for="cover_letter">Cover note <span class="optional">(optional)</span></label>
+              <textarea id="cover_letter" name="cover_letter" rows="4" maxlength="3000" placeholder="Briefly explain why you are a strong fit for this role."></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Apply with My CV</button>
+          </form>
+          <a class="text-link small-link" href="/seeker/profile">Manage profile &amp; CV</a>
+        <% } else { %>
+          <p>Applications are submitted by job seeker accounts. You are signed in as <%= user.role === 'company' ? 'a company' : 'an administrator' %>.</p>
+          <a class="btn btn-outline btn-block" href="<%= user.role === 'company' ? '/company' : '/admin' %>">Go to Dashboard</a>
+        <% } %>
+      </div>
+
+      <div class="panel panel-soft">
+        <h2>At a glance</h2>
+        <ul class="tick-list">
+          <li><strong><%= salaryRange(job) %></strong> salary range</li>
+          <li><strong><%= job.duty_hours %></strong> duty hours</li>
+          <li><strong><%= job.accommodation %></strong> accommodation</li>
+          <li><strong><%= job.food %></strong> food provision</li>
+          <li><strong><%= job.iqama_requirement %></strong> Iqama requirement</li>
+        </ul>
+        <p class="muted small">Application documents are never shown publicly. Only the hiring company for this vacancy and portal administrators can review applicant CVs.</p>
+      </div>
+    </aside>
+  </div>
+
+  <% if (related.length) { %>
+    <div class="container related-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">More in this sector</span>
+          <h2>Similar vacancies</h2>
+        </div>
+        <a class="link-arrow" href="/jobs?category=<%= encodeURIComponent(job.category) %>">Browse <%= job.category %> jobs <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="job-grid">
+        <% related.forEach(function (item) { %>
+          <%- include('partials/job-card', { job: item }) %>
+        <% }); %>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

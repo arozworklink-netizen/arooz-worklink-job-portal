@@ -1,0 +1,146 @@
+<%- include('partials/head') %>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Saudi Arabia · Recruitment &amp; Employment</span>
+      <h1>Careers built on <span class="text-silver">clarity</span> and trust.</h1>
+      <p class="lead">AROZ WORKLINK brings verified employers and skilled professionals together across the Kingdom — with clearly stated salaries, duty hours, housing and Iqama requirements, and private CV handling from application to offer.</p>
+      <form class="hero-search" action="/jobs" method="get" role="search">
+        <label class="sr-only" for="hero-q">Search vacancies</label>
+        <input id="hero-q" name="q" type="search" placeholder="Job title, company or keyword" maxlength="80">
+        <button class="btn btn-dark" type="submit">Search Jobs</button>
+      </form>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/register?role=seeker">Find Work as a Job Seeker</a>
+        <a class="btn btn-outline" href="/register?role=company">Hire Talent as an Employer</a>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Portal snapshot">
+      <div class="hero-panel-head">
+        <span class="eyebrow eyebrow-dark">Live portal snapshot</span>
+        <p>Real vacancies from approved employers on AROZ WORKLINK.</p>
+      </div>
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <strong><%= stats.jobs %></strong>
+          <span>Open vacancies</span>
+        </div>
+        <div class="hero-stat">
+          <strong><%= stats.companies %></strong>
+          <span>Approved employers</span>
+        </div>
+        <div class="hero-stat">
+          <strong><%= stats.seekers %></strong>
+          <span>Registered job seekers</span>
+        </div>
+        <div class="hero-stat">
+          <strong><%= stats.applications %></strong>
+          <span>Applications submitted</span>
+        </div>
+      </div>
+      <div class="hero-panel-note">
+        <span class="check-dot" aria-hidden="true">✓</span>
+        <p>Every company profile is reviewed by an AROZ WORKLINK administrator before its vacancies appear on the public job board.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Latest opportunities</span>
+        <h2>Featured vacancies across the Kingdom</h2>
+      </div>
+      <a class="link-arrow" href="/jobs">View all jobs <span aria-hidden="true">→</span></a>
+    </div>
+    <% if (openJobs.length) { %>
+      <div class="job-grid">
+        <% openJobs.forEach(function (job) { %>
+          <%- include('partials/job-card', { job: job }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h3>New vacancies are on the way</h3>
+        <p>The job board is being prepared. Employers are completing verification, and approved vacancies will appear here immediately. Create your job seeker profile now so you are ready to apply.</p>
+        <a class="btn btn-dark" href="/register?role=seeker">Create a Job Seeker Account</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How AROZ WORKLINK works</span>
+        <h2>A clear path from profile to placement</h2>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-num">01</span>
+        <h3>Create your profile</h3>
+        <p>Job seekers register, add their experience and skills, and upload a PDF CV that stays private. Employers complete a company profile for administrator approval.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">02</span>
+        <h3>Apply with confidence</h3>
+        <p>Every job listing states the company, position, monthly salary in SAR, duty hours, location, accommodation, food and Iqama requirements before you apply.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">03</span>
+        <h3>Track every step</h3>
+        <p>Follow your application from submission through review, shortlisting and interview to a final offer — with a complete status history in your dashboard.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">04</span>
+        <h3>Review with control</h3>
+        <p>Approved companies review applicants for their own vacancies, open private CVs in the browser and update statuses. Administrators oversee the whole portal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<% if (sectors.length) { %>
+<section class="section section-silver">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Sectors hiring now</span>
+        <h2>Opportunities by industry</h2>
+      </div>
+    </div>
+    <div class="sector-grid">
+      <% sectors.forEach(function (sector) { %>
+        <a class="sector-card" href="/jobs?category=<%= encodeURIComponent(sector.category) %>">
+          <strong><%= sector.category %></strong>
+          <span><%= sector.count %> open <%= Number(sector.count) === 1 ? 'vacancy' : 'vacancies' %></span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section-dark">
+  <div class="container split-cta">
+    <div>
+      <span class="eyebrow eyebrow-dark">For employers</span>
+      <h2>Hire across the Kingdom with a process built for trust.</h2>
+      <p>Submit your company profile for verification, publish complete vacancy details, and review applicants from one secure dashboard. No recruitment fees and no paid APIs — just a clear, accountable hiring workflow.</p>
+      <a class="btn btn-light" href="/register?role=company">Register Your Company</a>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item"><strong>Verified employer accounts</strong><span>Profiles are reviewed and approved by the portal administrator.</span></div>
+      <div class="trust-item"><strong>Private CV storage</strong><span>CVs are stored outside the public web folder and served only to authorised users.</span></div>
+      <div class="trust-item"><strong>Transparent job details</strong><span>Salary in SAR, duty hours, housing, food and Iqama requirements are mandatory fields.</span></div>
+      <div class="trust-item"><strong>Role-based security</strong><span>Job seekers, companies and administrators each have a dedicated, protected area.</span></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

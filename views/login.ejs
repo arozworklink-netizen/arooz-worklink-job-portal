@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+
+<section class="auth-section">
+  <div class="container auth-layout">
+    <div class="auth-aside">
+      <span class="eyebrow eyebrow-dark">Secure sign in</span>
+      <h1>Welcome back to AROZ WORKLINK.</h1>
+      <p>One secure login for job seekers, companies and administrators. Your dashboard opens automatically according to your account role.</p>
+      <ul class="tick-list tick-list-light">
+        <li>Job seekers track applications and status history</li>
+        <li>Companies manage vacancies and review applicants</li>
+        <li>Administrators approve companies and oversee the portal</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <h2>Login to your account</h2>
+      <%- include('partials/errors', { errors: errors }) %>
+      <form action="/login" method="post" class="stack-form" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" value="<%= email %>" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+      </form>
+      <div class="auth-links">
+        <p>New to AROZ WORKLINK? <a class="text-link" href="/register?role=seeker">Register as a job seeker</a></p>
+        <p>Hiring talent? <a class="text-link" href="/register?role=company">Register a company account</a></p>
+        <p class="muted small">Administrator access uses this same login with an administrator account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

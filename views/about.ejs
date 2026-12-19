@@ -1,0 +1,85 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">About AROZ WORKLINK</span>
+    <h1>A Saudi recruitment portal built on clarity.</h1>
+    <p class="lead">We connect skilled job seekers with verified companies across the Kingdom — making every vacancy easy to understand and every application easy to track.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <span class="eyebrow">Who we are</span>
+      <h2>Recruitment shaped around the realities of working in Saudi Arabia.</h2>
+      <p>AROZ WORKLINK is a dedicated job portal for the Saudi employment market. We know that a vacancy is more than a job title: candidates need to understand the salary in SAR, duty hours, accommodation, food provision and Iqama requirements before they invest time in an application. Employers need a reliable way to reach candidates and review applications without spreading private documents across inboxes.</p>
+      <p>Our platform brings both sides together in one secure, structured workspace. Job seekers build a profile, upload a private PDF CV, search live vacancies and follow their application history. Companies submit their profile for administrator approval before posting roles and reviewing applicants. The AROZ WORKLINK team oversees users, company approvals, jobs and applications from a central admin dashboard.</p>
+    </div>
+    <aside class="stat-stack">
+      <div class="stat-card"><strong><%= stats.jobs %></strong><span>Open vacancies from approved employers</span></div>
+      <div class="stat-card"><strong><%= stats.companies %></strong><span>Approved companies hiring on the portal</span></div>
+      <div class="stat-card"><strong><%= stats.seekers %></strong><span>Job seeker accounts created</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What we stand for</span>
+        <h2>Our commitments</h2>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-num">01</span>
+        <h3>Transparency</h3>
+        <p>Every listing requires salary range in SAR, duty hours, location, accommodation, food and Iqama requirements. No hidden expectations.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">02</span>
+        <h3>Privacy first</h3>
+        <p>CVs are stored in a private directory outside the public website and are never exposed on public pages or in search results. Access is restricted to the applicant, the hiring company for that vacancy, and portal administrators.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">03</span>
+        <h3>Verified employers</h3>
+        <p>A company cannot publish vacancies until an administrator has reviewed and approved its company profile.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">04</span>
+        <h3>Accountability</h3>
+        <p>Application statuses are recorded with a complete history, so candidates can see how their application progressed at every stage.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container two-col">
+    <div>
+      <span class="eyebrow eyebrow-dark">Who the portal serves</span>
+      <h2>One platform, three focused experiences.</h2>
+    </div>
+    <div class="role-list">
+      <div class="role-row">
+        <h3>Job Seekers</h3>
+        <p>Register, build your profile, upload your PDF CV, search and filter vacancies, apply with a cover note, and follow your application status and full history.</p>
+        <a class="btn btn-light btn-small" href="/register?role=seeker">Create a job seeker account</a>
+      </div>
+      <div class="role-row">
+        <h3>Companies</h3>
+        <p>Create a company profile, submit it for administrator approval, post and manage vacancies, and review applicants and their CVs for your own roles.</p>
+        <a class="btn btn-light btn-small" href="/register?role=company">Register your company</a>
+      </div>
+      <div class="role-row">
+        <h3>Administrators</h3>
+        <p>Approve companies, manage all users and jobs, view applications and CVs, update application statuses, and review messages sent through the Contact Us page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
