@@ -1,0 +1,120 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Job Seeker Profile</span>
+        <h1>Your profile and private CV.</h1>
+        <p>Complete personal details so employers receive a confident, accurate application.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/seeker">Back to Dashboard</a>
+        <a class="btn btn-dark" href="/jobs">Browse Jobs</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <div class="dash-two-col dash-two-col-wide">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Personal profile</h2>
+            </div>
+            <%- include('../partials/errors', { errors: errors }) %>
+            <form action="/seeker/profile" method="post" class="stack-form" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="field-row">
+                <div class="field">
+                  <label for="full_name">Full name</label>
+                  <input id="full_name" name="full_name" type="text" value="<%= form.full_name || '' %>" required maxlength="100" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" value="<%= form.phone || '' %>" required maxlength="25" autocomplete="tel" placeholder="+966 5X XXX XXXX">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="nationality">Nationality</label>
+                  <input id="nationality" name="nationality" type="text" value="<%= form.nationality || '' %>" required maxlength="60" placeholder="e.g. Saudi, Indian, Filipino">
+                </div>
+                <div class="field">
+                  <label for="city">Current city</label>
+                  <input id="city" name="city" type="text" value="<%= form.city || '' %>" required maxlength="80" placeholder="e.g. Riyadh">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="category">Preferred job category</label>
+                  <select id="category" name="category">
+                    <option value="">Select a category</option>
+                    <% categories.forEach(function (cat) { %>
+                      <option value="<%= cat %>" <%= form.category === cat ? 'selected' : '' %>><%= cat %></option>
+                    <% }); %>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="experience_years">Years of experience</label>
+                  <input id="experience_years" name="experience_years" type="number" min="0" max="70" step="1" value="<%= form.experience_years ?? 0 %>" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="skills">Skills</label>
+                <textarea id="skills" name="skills" rows="3" maxlength="1000" placeholder="e.g. Site supervision, AutoCAD, QA/QC inspections"><%= form.skills || '' %></textarea>
+              </div>
+              <div class="field">
+                <label for="bio">Professional summary</label>
+                <textarea id="bio" name="bio" rows="5" maxlength="2000" placeholder="Briefly describe your experience, strengths and the roles you are targeting."><%= form.bio || '' %></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Save Profile</button>
+            </form>
+          </section>
+
+          <aside class="panel panel-soft">
+            <h2>Private PDF CV</h2>
+            <% if (hasCv) { %>
+              <div class="cv-box cv-box-ready">
+                <span class="cv-icon" aria-hidden="true">PDF</span>
+                <div>
+                  <strong><%= profile.cv_name %></strong>
+                  <span><%= Math.ceil((profile.cv_size || 0) / 1024) %> KB · Uploaded <%= formatDate(profile.updated_at) %></span>
+                </div>
+              </div>
+              <div class="cv-actions">
+                <a class="btn btn-dark btn-small" href="/secure/profile-cv" target="_blank" rel="noopener">View my CV</a>
+              </div>
+            <% } else { %>
+              <div class="cv-box">
+                <span class="cv-icon" aria-hidden="true">PDF</span>
+                <div>
+                  <strong>No CV uploaded yet</strong>
+                  <span>A PDF CV is required before you can apply for a vacancy.</span>
+                </div>
+              </div>
+            <% } %>
+
+            <form action="/seeker/cv" method="post" enctype="multipart/form-data" class="stack-form cv-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="field">
+                <label for="cv"><%= hasCv ? 'Replace your PDF CV' : 'Upload your PDF CV' %></label>
+                <input id="cv" name="cv" type="file" accept="application/pdf,.pdf" required>
+                <p class="field-hint">PDF only, up to 5 MB. Your file is verified by its PDF signature before it is stored.</p>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit"><%= hasCv ? 'Upload New CV' : 'Upload CV' %></button>
+            </form>
+
+            <div class="privacy-note">
+              <strong>Private by design</strong>
+              <p>Your CV is never shown on public pages and is not linked with a public URL. A company can open your CV only when you apply to one of its vacancies; administrators can review it for portal management.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

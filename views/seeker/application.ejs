@@ -1,0 +1,82 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Application Details</span>
+        <h1><%= application.job_title %></h1>
+        <p><%= application.company_name %> · <%= application.job_location %></p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/seeker/applications">Back to Applications</a>
+        <a class="btn btn-dark" href="/jobs/<%= application.job_id %>">View Job</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <div class="stat-grid stat-grid-3">
+          <div class="stat-card">
+            <span class="stat-label">Current status</span>
+            <strong class="stat-value stat-value-sm"><span class="badge badge-<%= application.status %>"><%= appStatusLabel(application.status) %></span></strong>
+            <span class="stat-hint">Updated <%= formatDateTime(application.status_updated_at || application.updated_at || application.created_at) %></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Applied on</span>
+            <strong class="stat-value stat-value-sm"><%= formatDate(application.created_at) %></strong>
+            <span class="stat-hint">Application #<%= application.id %></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Salary</span>
+            <strong class="stat-value stat-value-sm"><%= formatSAR(application.salary_min) %> – <%= formatSAR(application.salary_max) %></strong>
+            <span class="stat-hint">Monthly, in Saudi Riyal</span>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <section class="panel">
+            <div class="panel-head"><h2>Status history</h2></div>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <div class="timeline-head"><span class="badge badge-submitted">Submitted</span><span class="timeline-date"><%= formatDateTime(application.created_at) %></span></div>
+                  <p>Your application was submitted with your private PDF CV<%= application.cover_letter ? ' and cover note.' : '.' %></p>
+                </div>
+              </li>
+              <% history.forEach(function (item) { %>
+                <li class="timeline-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <div class="timeline-head"><span class="badge badge-<%= item.status %>"><%= appStatusLabel(item.status) %></span><span class="timeline-date"><%= formatDateTime(item.created_at) %></span></div>
+                    <p><%= item.note || 'Status updated by the recruitment team.' %></p>
+                  </div>
+                </li>
+              <% }); %>
+            </ol>
+          </section>
+
+          <aside class="panel panel-soft">
+            <h2>Your submission</h2>
+            <dl class="detail-list">
+              <div><dt>Cover note</dt><dd><%= application.cover_letter || 'No cover note provided.' %></dd></div>
+              <div><dt>CV on file</dt><dd><%= application.cv_name %></dd></div>
+              <div><dt>Employer note</dt><dd><%= application.company_note || 'No employer note yet.' %></dd></div>
+              <div><dt>Vacancy status</dt><dd><%= application.job_status === 'open' ? 'Open' : 'Closed' %></dd></div>
+            </dl>
+            <% if (hasCv) { %>
+              <a class="btn btn-outline btn-block" href="/secure/cv/<%= application.id %>" target="_blank" rel="noopener">Download My Submitted CV (PDF)</a>
+            <% } else { %>
+              <p class="field-hint">Your submitted CV file is no longer available. Please contact the administrator.</p>
+            <% } %>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

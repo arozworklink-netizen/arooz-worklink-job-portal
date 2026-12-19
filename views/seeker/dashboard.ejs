@@ -1,0 +1,104 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Job Seeker Dashboard</span>
+        <h1>Welcome back, <%= user.full_name %>.</h1>
+        <p>Keep your profile and PDF CV current, then apply to verified vacancies across Saudi Arabia.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-dark" href="/jobs">Browse All Jobs</a>
+        <a class="btn btn-outline" href="/seeker/profile">Update Profile &amp; CV</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total applications</span>
+            <strong class="stat-value"><%= total %></strong>
+            <span class="stat-hint">Across all vacancies</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Shortlisted / Interview</span>
+            <strong class="stat-value"><%= counts.shortlisted + counts.interview %></strong>
+            <span class="stat-hint"><%= counts.shortlisted %> shortlisted · <%= counts.interview %> interview</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Hired</span>
+            <strong class="stat-value"><%= counts.hired %></strong>
+            <span class="stat-hint">Offers confirmed by employers</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Profile completion</span>
+            <strong class="stat-value"><%= completion %>%</strong>
+            <span class="progress progress-sm" role="progressbar" aria-valuenow="<%= completion %>" aria-valuemin="0" aria-valuemax="100" aria-label="Profile completion">
+              <span style="width: <%= completion %>%"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Recent applications</h2>
+              <a class="text-link" href="/seeker/applications">View all</a>
+            </div>
+            <% if (recent.length) { %>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Position</th><th>Company</th><th>Status</th><th>Applied</th><th></th></tr>
+                  </thead>
+                  <tbody>
+                    <% recent.forEach(function (row) { %>
+                      <tr>
+                        <td><a class="table-link" href="/jobs/<%= row.job_id %>"><%= row.title %></a><span class="cell-sub"><%= row.location %></span></td>
+                        <td><%= row.company_name %></td>
+                        <td><span class="badge badge-<%= row.status %>"><%= appStatusLabel(row.status) %></span></td>
+                        <td><%= formatDate(row.created_at) %></td>
+                        <td><a class="btn btn-small btn-outline" href="/seeker/applications/<%= row.id %>">Details</a></td>
+                      </tr>
+                    <% }); %>
+                  </tbody>
+                </table>
+              </div>
+            <% } else { %>
+              <div class="empty-state">
+                <h3>No applications yet</h3>
+                <p>When you apply for a vacancy, it will appear here with live status updates.</p>
+                <a class="btn btn-dark" href="/jobs">Find a job</a>
+              </div>
+            <% } %>
+          </section>
+
+          <aside class="panel panel-soft">
+            <h2>Get application-ready</h2>
+            <ul class="checklist">
+              <li class="<%= completion === 100 ? 'is-done' : '' %>">
+                <span class="checkmark" aria-hidden="true"><%= completion === 100 ? '✓' : '•' %></span>
+                <div><strong>Profile &amp; CV complete</strong><p><%= completion %>% complete. Update your details and upload your PDF CV.</p></div>
+              </li>
+              <li class="<%= hasCv ? 'is-done' : '' %>">
+                <span class="checkmark" aria-hidden="true"><%= hasCv ? '✓' : '•' %></span>
+                <div><strong><%= hasCv ? 'PDF CV uploaded' : 'Upload your PDF CV' %></strong><p>Your CV is stored privately and shared only with reviewers of the jobs you apply to.</p></div>
+              </li>
+              <li class="<%= total > 0 ? 'is-done' : '' %>">
+                <span class="checkmark" aria-hidden="true"><%= total > 0 ? '✓' : '•' %></span>
+                <div><strong><%= total > 0 ? 'Applications submitted' : 'Apply to a vacancy' %></strong><p>Each role page shows salary, duty hours, housing, food and Iqama requirements.</p></div>
+              </li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="/seeker/profile">Manage Profile &amp; CV</a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

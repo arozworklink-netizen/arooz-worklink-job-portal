@@ -1,0 +1,40 @@
+<aside class="dash-sidebar" aria-label="Dashboard navigation">
+  <div class="dash-user">
+    <span class="dash-avatar" aria-hidden="true"><%= (user.full_name || user.email || 'U').slice(0, 1).toUpperCase() %></span>
+    <div class="dash-user-info">
+      <strong><%= user.full_name %></strong>
+      <span class="dash-user-email"><%= user.email %></span>
+      <span class="role-pill"><%= user.role === 'seeker' ? 'Job Seeker' : user.role === 'company' ? 'Company' : 'Administrator' %></span>
+    </div>
+  </div>
+  <nav class="dash-nav">
+    <% if (user.role === 'seeker') { %>
+      <a href="/seeker" class="<%= active === 'overview' ? 'is-active' : '' %>">Overview</a>
+      <a href="/seeker/profile" class="<%= active === 'profile' ? 'is-active' : '' %>">My Profile &amp; CV</a>
+      <a href="/seeker/applications" class="<%= active === 'applications' ? 'is-active' : '' %>">My Applications</a>
+    <% } else if (user.role === 'company') { %>
+      <a href="/company" class="<%= active === 'overview' ? 'is-active' : '' %>">Overview</a>
+      <a href="/company/profile" class="<%= active === 'profile' ? 'is-active' : '' %>">Company Profile</a>
+      <a href="/company/jobs/new" class="<%= active === 'jobs' ? 'is-active' : '' %>">Post a Vacancy</a>
+      <a href="/company/applicants" class="<%= active === 'applicants' ? 'is-active' : '' %>">Applicants</a>
+    <% } else if (user.role === 'admin') { %>
+      <a href="/admin" class="<%= active === 'overview' ? 'is-active' : '' %>">Overview</a>
+      <a href="/admin/users" class="<%= active === 'users' ? 'is-active' : '' %>">Users</a>
+      <a href="/admin/companies" class="<%= active === 'companies' ? 'is-active' : '' %>">Companies
+        <% if (adminBadges && adminBadges.pendingCompanies > 0) { %><span class="nav-badge"><%= adminBadges.pendingCompanies %></span><% } %>
+      </a>
+      <a href="/admin/jobs" class="<%= active === 'jobs' ? 'is-active' : '' %>">Jobs</a>
+      <a href="/admin/applications" class="<%= active === 'applications' ? 'is-active' : '' %>">Applications</a>
+      <a href="/admin/messages" class="<%= active === 'messages' ? 'is-active' : '' %>">Contact Inbox
+        <% if (adminBadges && adminBadges.newMessages > 0) { %><span class="nav-badge"><%= adminBadges.newMessages %></span><% } %>
+      </a>
+    <% } %>
+    <span class="dash-nav-divider" aria-hidden="true"></span>
+    <a href="/account/password" class="<%= active === 'account' ? 'is-active' : '' %>">Change Password</a>
+    <a href="/jobs">Browse Public Jobs</a>
+  </nav>
+  <form action="/logout" method="post" class="dash-logout">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-outline btn-block" type="submit">Sign out</button>
+  </form>
+</aside>
