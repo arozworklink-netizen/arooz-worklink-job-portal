@@ -88,7 +88,7 @@ function createAuth({ store, secret }) {
 
   function setFlash(res, type, message) {
     const payload = encodeURIComponent(JSON.stringify({ type, message: String(message).slice(0, 500) }));
-    res.cookie(FLASH_COOKIE, payload, { path: '/', httpOnly: false, sameSite: 'lax', maxAge: 60 * 1000 });
+    res.cookie(FLASH_COOKIE, payload, { path: '/', httpOnly: true, sameSite: 'lax', secure: res.req.secure, maxAge: 60 * 1000 });
   }
 
   function middleware(req, res, next) {
