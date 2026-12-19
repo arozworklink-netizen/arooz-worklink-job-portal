@@ -1,0 +1,96 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">User Management</span>
+        <h1>Manage all portal accounts.</h1>
+        <p>Search users, inspect account roles and company links, suspend or reactivate access, and remove accounts when required.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/admin">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <section class="panel">
+          <form action="/admin/users" method="get" class="filter-bar">
+            <div class="field field-grow">
+              <label for="q">Search by name or email</label>
+              <input id="q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="e.g. name@example.com">
+            </div>
+            <div class="field">
+              <label for="role">Role</label>
+              <select id="role" name="role">
+                <option value="">All roles</option>
+                <option value="seeker" <%= role === 'seeker' ? 'selected' : '' %>>Job Seeker</option>
+                <option value="company" <%= role === 'company' ? 'selected' : '' %>>Company</option>
+                <option value="admin" <%= role === 'admin' ? 'selected' : '' %>>Admin</option>
+              </select>
+            </div>
+            <button class="btn btn-outline" type="submit">Search</button>
+            <% if (q || role) { %><a class="btn btn-ghost" href="/admin/users">Clear</a><% } %>
+          </form>
+
+          <% if (users.length) { %>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>User</th><th>Role</th><th>Contact</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  <% users.forEach(function (u) { %>
+                    <tr>
+                      <td><strong><%= u.full_name %></strong><span class="cell-sub"><%= u.email %></span></td>
+                      <td>
+                        <span class="role-pill"><%= u.role === 'seeker' ? 'Job Seeker' : u.role === 'company' ? 'Company' : 'Admin' %></span>
+                        <% if (u.role === 'company' && u.company_id) { %>
+                          <span class="cell-sub"><a class="table-link" href="/admin/companies/<%= u.company_id %>"><%= u.company_name || 'Company profile' %></a></span>
+                          <span class="cell-sub"><span class="badge badge-<%= u.approval_status %>"><%= companyStatusLabel(u.approval_status) %></span></span>
+                        <% } else if (u.role === 'seeker') { %>
+                          <span class="cell-sub"><%= u.application_count %> application<%= u.application_count === 1 ? '' : 's' %></span>
+                        <% } %>
+                      </td>
+                      <td><%= u.phone || '—' %></td>
+                      <td><%= formatDate(u.created_at) %></td>
+                      <td><span class="badge badge-<%= u.status %>"><%= u.status === 'active' ? 'Active' : 'Suspended' %></span></td>
+                      <td>
+                        <% if (u.role !== 'admin' && u.id !== user.id) { %>
+                          <div class="row-actions">
+                            <form action="/admin/users/<%= u.id %>/status" method="post" class="inline-form">
+                              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                              <input type="hidden" name="return_to" value="/admin/users<%= q ? `?q=${encodeURIComponent(q)}${role ? `&role=${encodeURIComponent(role)}` : ''}` : role ? `?role=${encodeURIComponent(role)}` : '' %>">
+                              <button class="btn btn-small btn-outline" type="submit"><%= u.status === 'active' ? 'Suspend' : 'Reactivate' %></button>
+                            </form>
+                            <form action="/admin/users/<%= u.id %>/delete" method="post" class="inline-form" data-confirm="Delete <%= u.full_name %>'s account, company, vacancies, applications and stored CVs? This cannot be undone.">
+                              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                              <button class="btn btn-small btn-danger-outline" type="submit">Delete</button>
+                            </form>
+                          </div>
+                        <% } else { %>
+                          <span class="muted">Protected</span>
+                        <% } %>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="empty-state">
+              <h3>No users match your search</h3>
+              <p>Adjust the search term or role filter to see more accounts.</p>
+              <a class="btn btn-dark" href="/admin/users">Reset Search</a>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
