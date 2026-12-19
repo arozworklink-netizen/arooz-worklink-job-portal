@@ -247,6 +247,7 @@ async function createPortal(options = {}) {
     res.locals.appStatuses = v.APP_STATUSES;
     res.locals.employmentTypes = EMPLOYMENT_TYPES;
     res.locals.companySizes = COMPANY_SIZES;
+    res.locals.currentPath = req.path;
     res.locals.adminBadges = null;
     if (req.user && req.user.role === 'admin') {
       res.locals.adminBadges = {
@@ -490,7 +491,14 @@ async function createPortal(options = {}) {
        ORDER BY j.created_at DESC LIMIT 3`,
       [job.category, job.id]
     );
-    res.render('job-details', { title: job.title, job, application, profile, related });
+    res.render('job-details', {
+      title: job.title,
+      job,
+      application,
+      profile,
+      related,
+      hasCv: Boolean(profile && profile.cv_path && store.cvPath(profile.cv_path)),
+    });
   });
 
   app.post('/jobs/:id/apply', auth.requireRole('seeker'), auth.csrfProtection, (req, res) => {

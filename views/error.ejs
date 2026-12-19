@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="error-card">
+      <span class="error-code"><%= code || 500 %></span>
+      <h1><%= heading || 'Something went wrong' %></h1>
+      <p><%= message || 'Please try again.' %></p>
+      <div class="error-actions">
+        <a class="btn btn-dark" href="/">Return Home</a>
+        <a class="btn btn-outline" href="/jobs">Browse Jobs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

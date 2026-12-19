@@ -81,7 +81,7 @@
           <p class="apply-status-line"><span class="status-pill status-<%= application.status %>"><%= appStatusLabel(application.status) %></span></p>
           <a class="btn btn-dark btn-block" href="/seeker/applications/<%= application.id %>">View Application &amp; Status</a>
         <% } else if (user.role === 'seeker') { %>
-          <% if (profile && profile.cv_name) { %>
+          <% if (hasCv) { %>
             <p class="apply-cv-line"><span class="check-dot" aria-hidden="true">✓</span> Your CV on file: <strong><%= profile.cv_name %></strong></p>
           <% } else { %>
             <div class="notice notice-warn">Upload a PDF CV in your profile before applying for this vacancy.</div>

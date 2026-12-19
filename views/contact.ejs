@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+
+<section class="page-hero page-hero-compact">
+  <div class="container">
+    <span class="eyebrow">Contact Us</span>
+    <h1>Talk to the AROZ WORKLINK team.</h1>
+    <p class="lead">Questions about your account, company approval or the job portal? Send a message and it will be delivered directly to the portal administrators.</p>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container contact-layout">
+    <div class="panel">
+      <h2>Send us a message</h2>
+      <%- include('partials/errors', { errors: errors }) %>
+      <form action="/contact" method="post" class="stack-form" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" value="<%= form.name || '' %>" required maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" value="<%= form.email || '' %>" required maxlength="254" autocomplete="email">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" value="<%= form.phone || '' %>" required maxlength="25" autocomplete="tel" placeholder="+966 5X XXX XXXX">
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" value="<%= form.subject || '' %>" required maxlength="120" placeholder="How can we help?">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required minlength="20" maxlength="2000" placeholder="Write your message here (minimum 20 characters)."><%= form.message || '' %></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+    <aside class="contact-aside">
+      <div class="panel panel-soft">
+        <h2>Before you write</h2>
+        <ul class="tick-list">
+          <li><strong>Job seekers:</strong> application statuses and history are available in your dashboard.</li>
+          <li><strong>Companies:</strong> complete and submit your company profile from the company dashboard so an administrator can review it.</li>
+          <li><strong>Privacy:</strong> never include passwords, Iqama copies or CV files in a message. Upload your CV from your private profile instead.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Quick links</h2>
+        <div class="quick-links">
+          <a href="/jobs">Browse All Jobs</a>
+          <a href="/register?role=seeker">Create a Job Seeker Account</a>
+          <a href="/register?role=company">Register a Company</a>
+          <a href="/login">Login to Your Dashboard</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
