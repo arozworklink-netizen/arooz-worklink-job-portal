@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Applicant Review</span>
+        <h1><%= application.applicant_name %></h1>
+        <p>Applicant for <%= application.job_title %> · Applied <%= formatDate(application.created_at) %></p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="<%= backUrl %>">Back to Applicants</a>
+        <a class="btn btn-outline" href="/jobs/<%= application.job_id %>">View Vacancy</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <%- include('../partials/application-review', { application, history, actionUrl, hasCv }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

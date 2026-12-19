@@ -1,0 +1,137 @@
+<div class="stat-grid stat-grid-3">
+  <div class="stat-card">
+    <span class="stat-label">Current status</span>
+    <strong class="stat-value stat-value-sm"><span class="badge badge-<%= application.status %>"><%= appStatusLabel(application.status) %></span></strong>
+    <span class="stat-hint">Updated <%= formatDateTime(application.status_updated_at || application.updated_at || application.created_at) %></span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Applied on</span>
+    <strong class="stat-value stat-value-sm"><%= formatDate(application.created_at) %></strong>
+    <span class="stat-hint">Application #<%= application.id %></span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Vacancy</span>
+    <strong class="stat-value stat-value-sm"><%= application.job_title %></strong>
+    <span class="stat-hint"><%= application.company_name %> · <%= application.job_location %></span>
+  </div>
+</div>
+
+<div class="dash-two-col">
+  <div class="dash-stack">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Applicant profile</h2>
+        <span class="role-pill">Job Seeker</span>
+      </div>
+      <dl class="detail-list detail-list-2">
+        <div><dt>Full name</dt><dd><%= application.applicant_name %></dd></div>
+        <div><dt>Email</dt><dd><a class="text-link" href="mailto:<%= application.applicant_email %>"><%= application.applicant_email %></a></dd></div>
+        <div><dt>Phone</dt><dd><%= application.applicant_phone || 'Not provided' %></dd></div>
+        <div><dt>Nationality</dt><dd><%= application.nationality || 'Not provided' %></dd></div>
+        <div><dt>Current city</dt><dd><%= application.applicant_city || 'Not provided' %></dd></div>
+        <div><dt>Preferred category</dt><dd><%= application.applicant_category || 'Not provided' %></dd></div>
+        <div><dt>Experience</dt><dd><%= application.experience_years ?? 0 %> years</dd></div>
+        <div><dt>Iqama / work status</dt><dd>See application documents and job Iqama requirement</dd></div>
+      </dl>
+      <div class="detail-block">
+        <h3>Skills</h3>
+        <p><%= application.skills || 'No skills listed.' %></p>
+      </div>
+      <div class="detail-block">
+        <h3>Professional summary</h3>
+        <p><%= application.bio || 'No summary provided.' %></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Application submission</h2>
+      </div>
+      <div class="detail-block">
+        <h3>Cover note</h3>
+        <p><%= application.cover_letter || 'No cover note provided.' %></p>
+      </div>
+      <div class="detail-block">
+        <h3>Vacancy summary</h3>
+        <dl class="detail-list detail-list-2">
+          <div><dt>Position</dt><dd><a class="text-link" href="/jobs/<%= application.job_id %>"><%= application.job_title %></a></dd></div>
+          <div><dt>Company</dt><dd><%= application.company_name %></dd></div>
+          <div><dt>Location</dt><dd><%= application.job_location %></dd></div>
+          <div><dt>Salary (SAR)</dt><dd><%= formatSAR(application.salary_min) %> – <%= formatSAR(application.salary_max) %> / month</dd></div>
+          <div><dt>Vacancy status</dt><dd><%= application.job_status === 'open' ? 'Open' : 'Closed' %></dd></div>
+          <div><dt>Submitted CV</dt><dd><span class="file-chip"><%= application.cv_name %></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Status history</h2>
+      </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <div class="timeline-head"><span class="badge badge-submitted">Submitted</span><span class="timeline-date"><%= formatDateTime(application.created_at) %></span></div>
+            <p>Application received with the applicant’s private PDF CV.</p>
+          </div>
+        </li>
+        <% history.forEach(function (item) { %>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <div class="timeline-head"><span class="badge badge-<%= item.status %>"><%= appStatusLabel(item.status) %></span><span class="timeline-date"><%= formatDateTime(item.created_at) %></span></div>
+              <p><%= item.note || 'Status updated.' %></p>
+            </div>
+          </li>
+        <% }); %>
+      </ol>
+    </section>
+  </div>
+
+  <div class="dash-stack">
+    <aside class="panel panel-soft">
+      <h2>Private CV</h2>
+      <% if (hasCv) { %>
+        <div class="cv-box cv-box-ready">
+          <span class="cv-icon" aria-hidden="true">PDF</span>
+          <div>
+            <strong><%= application.cv_name %></strong>
+            <span>Private applicant document · PDF</span>
+          </div>
+        </div>
+        <a class="btn btn-dark btn-block" href="/secure/cv/<%= application.id %>" target="_blank" rel="noopener">Open Applicant CV (PDF)</a>
+        <p class="field-hint">The CV opens only for authorised reviewers of this application and is never publicly linked.</p>
+      <% } else { %>
+        <div class="cv-box">
+          <span class="cv-icon" aria-hidden="true">PDF</span>
+          <div>
+            <strong>CV file unavailable</strong>
+            <span>The uploaded PDF could not be found in private storage.</span>
+          </div>
+        </div>
+      <% } %>
+    </aside>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Update application status</h2></div>
+      <form action="<%= actionUrl %>" method="post" class="stack-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <% appStatuses.forEach(function (s) { %>
+              <option value="<%= s.value %>" <%= application.status === s.value ? 'selected' : '' %>><%= s.label %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="company_note">Note to applicant <span class="label-optional">(optional)</span></label>
+          <textarea id="company_note" name="company_note" rows="4" maxlength="1000" placeholder="Share next steps, interview details or feedback."><%= application.company_note || '' %></textarea>
+          <p class="field-hint">This note is visible to the job seeker on their application history.</p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Save Status Update</button>
+      </form>
+    </section>
+  </div>
+</div>
