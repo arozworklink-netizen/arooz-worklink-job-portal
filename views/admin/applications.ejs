@@ -1,0 +1,69 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">All Applications</span>
+        <h1>Every application in one place.</h1>
+        <p>Review submissions from all job seekers, open private CVs and PDF documents, update statuses, or delete test and invalid applications.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/admin">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <nav class="tabs" aria-label="Application status filter">
+          <a class="tab <%= !statusFilter ? 'tab-active' : '' %>" href="/admin/applications">All</a>
+          <% appStatuses.forEach(function (s) { %>
+            <a class="tab <%= statusFilter === s.value ? 'tab-active' : '' %>" href="/admin/applications?status=<%= s.value %>"><%= s.label %></a>
+          <% }); %>
+        </nav>
+
+        <section class="panel">
+          <% if (applications.length) { %>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Applicant</th><th>Position</th><th>Company</th><th>Status</th><th>Applied</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  <% applications.forEach(function (a) { %>
+                    <tr>
+                      <td><strong><%= a.applicant_name %></strong><span class="cell-sub"><%= a.applicant_email %></span></td>
+                      <td><%= a.job_title %></td>
+                      <td><%= a.company_name %></td>
+                      <td><span class="badge badge-<%= a.status %>"><%= appStatusLabel(a.status) %></span></td>
+                      <td><%= formatDate(a.created_at) %></td>
+                      <td>
+                        <div class="row-actions">
+                          <a class="btn btn-small btn-dark" href="/admin/applications/<%= a.id %>">Review CV</a>
+                          <form action="/admin/applications/<%= a.id %>/delete" method="post" class="inline-form" data-confirm="Delete <%= a.applicant_name %>'s application for <%= a.job_title %> and its private CV copy? This cannot be undone.">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button class="btn btn-small btn-danger-outline" type="submit">Delete</button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="empty-state">
+              <h3>No applications in this view</h3>
+              <p>Try another status filter or check back when candidates start applying.</p>
+              <a class="btn btn-dark" href="/admin/applications">View All Applications</a>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
