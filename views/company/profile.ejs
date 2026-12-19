@@ -1,0 +1,130 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Company Profile</span>
+        <h1>Company profile &amp; approval.</h1>
+        <p>Complete your company details, then submit the profile for administrator approval to unlock vacancy posting.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/company">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <div class="dash-two-col dash-two-col-wide">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Company details</h2>
+              <span class="badge badge-<%= company.approval_status === 'approved' ? 'approved' : company.approval_status %>"><%= companyStatusLabel(company.approval_status) %></span>
+            </div>
+            <% if (company.approval_status === 'rejected' && company.review_note) { %>
+              <div class="alert alert-error"><span><strong>Administrator note:</strong> <%= company.review_note %></span></div>
+            <% } %>
+            <%- include('../partials/errors', { errors: errors }) %>
+            <form action="/company/profile" method="post" class="stack-form" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="field-row">
+                <div class="field">
+                  <label for="company_name">Company name</label>
+                  <input id="company_name" name="company_name" type="text" value="<%= form.company_name || '' %>" required maxlength="140">
+                </div>
+                <div class="field">
+                  <label for="industry">Industry</label>
+                  <input id="industry" name="industry" type="text" value="<%= form.industry || '' %>" required maxlength="80" placeholder="e.g. Construction, Healthcare, Logistics">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="company_size">Company size</label>
+                  <select id="company_size" name="company_size">
+                    <option value="">Select company size</option>
+                    <% companySizes.forEach(function (size) { %>
+                      <option value="<%= size %>" <%= form.company_size === size ? 'selected' : '' %>><%= size %></option>
+                    <% }); %>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="city">City</label>
+                  <input id="city" name="city" type="text" value="<%= form.city || '' %>" required maxlength="80" placeholder="e.g. Riyadh">
+                </div>
+              </div>
+              <div class="field">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" value="<%= form.address || '' %>" maxlength="200" placeholder="District, street, building">
+              </div>
+              <div class="field">
+                <label for="website">Website</label>
+                <input id="website" name="website" type="url" value="<%= form.website || '' %>" maxlength="300" placeholder="https://www.example.sa">
+                <p class="field-hint">Optional. Must include http:// or https://.</p>
+              </div>
+              <div class="field">
+                <label for="description">Company description</label>
+                <textarea id="description" name="description" rows="5" required maxlength="3000" placeholder="Describe your company, operations and workforce."><%= form.description || '' %></textarea>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="contact_name">Contact person</label>
+                  <input id="contact_name" name="contact_name" type="text" value="<%= form.contact_name || '' %>" required maxlength="100">
+                </div>
+                <div class="field">
+                  <label for="contact_phone">Contact phone</label>
+                  <input id="contact_phone" name="contact_phone" type="tel" value="<%= form.contact_phone || '' %>" required maxlength="25" placeholder="+966 11 XXX XXXX">
+                </div>
+              </div>
+              <div class="form-button-row">
+                <button class="btn btn-outline" type="submit" name="action" value="save">Save Draft</button>
+                <% if (company.approval_status === 'approved') { %>
+                  <span class="badge badge-approved">Approved</span>
+                <% } else { %>
+                  <button class="btn btn-primary" type="submit" name="action" value="submit"><%= company.approval_status === 'rejected' || company.approval_status === 'pending' ? 'Resubmit for Approval' : 'Submit for Approval' %></button>
+                <% } %>
+              </div>
+              <% if (company.approval_status === 'pending') { %>
+                <p class="field-hint">Your profile is already submitted and awaiting review. Saving changes keeps it in the approval queue.</p>
+              <% } %>
+            </form>
+          </section>
+
+          <aside class="panel panel-soft">
+            <h2>Approval timeline</h2>
+            <ol class="mini-timeline">
+              <li class="is-done">
+                <strong>Account created</strong>
+                <span><%= formatDateTime(user.created_at) %></span>
+              </li>
+              <% if (company.submitted_at) { %>
+                <li class="is-done">
+                  <strong>Profile submitted</strong>
+                  <span><%= formatDateTime(company.submitted_at) %></span>
+                </li>
+              <% } %>
+              <% if (company.reviewed_at) { %>
+                <li class="is-done">
+                  <strong><%= company.approval_status === 'approved' ? 'Approved by administrator' : 'Reviewed by administrator' %></strong>
+                  <span><%= formatDateTime(company.reviewed_at) %></span>
+                </li>
+              <% } else { %>
+                <li>
+                  <strong>Administrator review</strong>
+                  <span>Pending decision</span>
+                </li>
+              <% } %>
+            </ol>
+            <div class="privacy-note">
+              <strong>What happens after approval?</strong>
+              <p>Approved companies can publish vacancies, receive applications, open applicants’ private PDF CVs only for their own vacancies, and update application statuses. Public pages show only your company profile and published vacancy details.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

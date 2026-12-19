@@ -1,0 +1,84 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark">Applicants</span>
+        <h1>Review applicants.</h1>
+        <p>Open each applicant's submission, review their private PDF CV, and update their application status.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/company">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <section class="panel">
+          <form action="/company/applicants" method="get" class="filter-bar">
+            <div class="field">
+              <label for="job_id">Vacancy</label>
+              <select id="job_id" name="job_id">
+                <option value="">All vacancies</option>
+                <% jobs.forEach(function (job) { %>
+                  <option value="<%= job.id %>" <%= Number(jobFilter) === Number(job.id) ? 'selected' : '' %>><%= job.title %></option>
+                <% }); %>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="">All statuses</option>
+                <% appStatuses.forEach(function (s) { %>
+                  <option value="<%= s.value %>" <%= statusFilter === s.value ? 'selected' : '' %>><%= s.label %></option>
+                <% }); %>
+              </select>
+            </div>
+            <button class="btn btn-outline" type="submit">Apply Filters</button>
+            <% if (jobFilter || statusFilter) { %>
+              <a class="btn btn-ghost" href="/company/applicants">Clear</a>
+            <% } %>
+          </form>
+
+          <% if (applicants.length) { %>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Applicant</th><th>Vacancy</th><th>Profile</th><th>CV</th><th>Applied</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                  <% applicants.forEach(function (row) { %>
+                    <tr>
+                      <td><strong><%= row.applicant_name %></strong><span class="cell-sub"><%= row.applicant_email %></span><span class="cell-sub"><%= row.applicant_phone || 'No phone' %></span></td>
+                      <td><%= row.job_title %></td>
+                      <td><%= row.nationality || '—' %> · <%= row.city || '—' %><span class="cell-sub"><%= row.experience_years ?? 0 %> years experience</span></td>
+                      <td><span class="file-chip"><%= row.cv_name %></span></td>
+                      <td><%= formatDate(row.created_at) %></td>
+                      <td><span class="badge badge-<%= row.status %>"><%= appStatusLabel(row.status) %></span></td>
+                      <td><a class="btn btn-small btn-dark" href="/company/applications/<%= row.id %>">Review</a></td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="empty-state">
+              <h3>No applicants found</h3>
+              <p><%= (jobFilter || statusFilter) ? 'No applicants match these filters. Clear filters to see all applicants.' : 'When candidates apply to your vacancies, their applications will appear here.' %></p>
+              <% if (jobFilter || statusFilter) { %>
+                <a class="btn btn-dark" href="/company/applicants">Clear Filters</a>
+              <% } else { %>
+                <a class="btn btn-dark" href="/company">Back to Dashboard</a>
+              <% } %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

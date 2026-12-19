@@ -1,0 +1,128 @@
+<%- include('../partials/head') %>
+
+<section class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <span class="eyebrow eyebrow-dark"><%= title %></span>
+        <h1><%= form.id ? 'Edit vacancy.' : 'Post a new vacancy.' %></h1>
+        <p>Give candidates complete details: salary in SAR, duty hours, location, accommodation, food and Iqama requirements.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn btn-outline" href="/company">Back to Dashboard</a>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <%- include('../partials/sidebar', { active: active }) %>
+
+      <div class="dash-main">
+        <% if (company.approval_status !== 'approved') { %>
+          <div class="alert alert-info">
+            <span>Your company must be approved by an administrator before you can publish vacancies.</span>
+            <a class="alert-link" href="/company/profile">Complete company profile →</a>
+          </div>
+        <% } %>
+        <section class="panel">
+          <%- include('../partials/errors', { errors: errors }) %>
+          <form action="<%= actionUrl %>" method="post" class="stack-form" novalidate>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <div class="form-section-title">Position overview</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="title">Position title</label>
+                <input id="title" name="title" type="text" value="<%= form.title || '' %>" required maxlength="120" placeholder="e.g. Site Civil Engineer">
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="">Select category</option>
+                  <% categories.forEach(function (cat) { %>
+                    <option value="<%= cat %>" <%= form.category === cat ? 'selected' : '' %>><%= cat %></option>
+                  <% }); %>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="employment_type">Employment type</label>
+                <select id="employment_type" name="employment_type" required>
+                  <% employmentTypes.forEach(function (type) { %>
+                    <option value="<%= type %>" <%= form.employment_type === type ? 'selected' : '' %>><%= type %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vacancies">Number of vacancies</label>
+                <input id="vacancies" name="vacancies" type="number" min="1" max="500" value="<%= form.vacancies || 1 %>" required>
+              </div>
+            </div>
+
+            <div class="form-section-title">Salary &amp; duty hours</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="salary_min">Minimum monthly salary (SAR)</label>
+                <input id="salary_min" name="salary_min" type="number" min="1" max="1000000" value="<%= form.salary_min || '' %>" required placeholder="e.g. 4000">
+              </div>
+              <div class="field">
+                <label for="salary_max">Maximum monthly salary (SAR)</label>
+                <input id="salary_max" name="salary_max" type="number" min="1" max="1000000" value="<%= form.salary_max || '' %>" required placeholder="e.g. 6500">
+              </div>
+            </div>
+            <div class="field">
+              <label for="duty_hours">Duty hours</label>
+              <input id="duty_hours" name="duty_hours" type="text" value="<%= form.duty_hours || '' %>" required maxlength="160" placeholder="e.g. 8 hours per day, 6 days per week">
+            </div>
+
+            <div class="form-section-title">Location &amp; benefits</div>
+            <div class="field">
+              <label for="location">Job location</label>
+              <input id="location" name="location" type="text" value="<%= form.location || '' %>" required maxlength="100" placeholder="e.g. Riyadh, Riyadh Region">
+            </div>
+            <div class="field">
+              <label for="accommodation">Accommodation</label>
+              <input id="accommodation" name="accommodation" type="text" value="<%= form.accommodation || '' %>" required maxlength="180" placeholder="e.g. Company-provided shared accommodation">
+            </div>
+            <div class="field">
+              <label for="food">Food</label>
+              <input id="food" name="food" type="text" value="<%= form.food || '' %>" required maxlength="180" placeholder="e.g. Food allowance provided; site canteen available">
+            </div>
+            <div class="field">
+              <label for="iqama_requirement">Iqama requirements</label>
+              <input id="iqama_requirement" name="iqama_requirement" type="text" value="<%= form.iqama_requirement || '' %>" required maxlength="220" placeholder="e.g. Valid transferable Iqama required; Saudi nationals welcome">
+            </div>
+
+            <div class="form-section-title">Role details</div>
+            <div class="field">
+              <label for="description">Job description</label>
+              <textarea id="description" name="description" rows="6" required minlength="30" maxlength="4000" placeholder="Describe responsibilities, work environment and contract details."><%= form.description || '' %></textarea>
+            </div>
+            <div class="field">
+              <label for="requirements">Candidate requirements</label>
+              <textarea id="requirements" name="requirements" rows="5" maxlength="2500" placeholder="Qualifications, years of experience, certifications and language requirements."><%= form.requirements || '' %></textarea>
+            </div>
+            <div class="field field-narrow">
+              <label for="status">Vacancy status</label>
+              <select id="status" name="status">
+                <%= '' %>
+                <option value="open" <%= form.status !== 'closed' ? 'selected' : '' %>>Open — accepting applications</option>
+                <option value="closed" <%= form.status === 'closed' ? 'selected' : '' %>>Closed — not accepting applications</option>
+              </select>
+            </div>
+
+            <div class="form-button-row">
+              <button class="btn btn-primary" type="submit" <%= company.approval_status !== 'approved' ? 'disabled' : '' %>><%= form.id ? 'Save Vacancy Changes' : 'Publish Vacancy' %></button>
+              <a class="btn btn-outline" href="/company">Cancel</a>
+            </div>
+            <% if (company.approval_status !== 'approved') { %>
+              <p class="field-hint">Publishing is disabled until an administrator approves your company profile.</p>
+            <% } %>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
