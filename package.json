@@ -1,0 +1,26 @@
+{
+  "name": "aroz-worklink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AROZ WORKLINK — Saudi Arabia recruitment and employment portal",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/portal.test.js",
+    "build": "node scripts/verify-assets.js",
+    "seed:demo": "node scripts/seed-demo.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.2",
+    "sql.js": "^1.12.0"
+  }
+}
