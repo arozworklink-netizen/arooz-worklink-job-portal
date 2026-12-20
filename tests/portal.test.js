@@ -14,7 +14,11 @@ const { createPortal } = require('../src/server');
 
 const ADMIN_EMAIL = 'admin@aroz.test';
 const ADMIN_PASSWORD = 'AdminPass123';
-const PDF = Buffer.from('%PDF-1.4\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n', 'latin1');
+const PDF = Buffer.concat([
+  Buffer.from('%PDF-1.4\n1 0 obj <<>> endobj\n', 'latin1'),
+  Buffer.alloc(256, ' '),
+  Buffer.from('\ntrailer <<>>\n%%EOF\n', 'latin1'),
+]);
 
 let portal;
 let server;
