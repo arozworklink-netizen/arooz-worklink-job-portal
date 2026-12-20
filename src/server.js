@@ -140,6 +140,7 @@ function validateJobInput(body) {
       description: values.description,
       requirements: values.requirements,
       status: values.status,
+      company_id: values.company_id,
     },
     errors,
   };
