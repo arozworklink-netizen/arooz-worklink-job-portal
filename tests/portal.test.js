@@ -276,7 +276,7 @@ test('seeker profile, PDF CV upload, application and private CV protection', asy
     },
   });
   assert.equal(fake.status, 302);
-  const beforeCv = portal.store.get("SELECT user_id FROM users WHERE email = 'omar@seeker.test'");
+  const beforeCv = portal.store.get("SELECT id FROM users WHERE email = 'omar@seeker.test'");
   assert.equal(portal.store.get('SELECT cv_path FROM seeker_profiles WHERE user_id = ?', [beforeCv.id]).cv_path, null);
 
   // Real PDF upload
