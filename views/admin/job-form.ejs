@@ -42,7 +42,7 @@
                 <label for="category">Category <span class="req">*</span></label>
                 <select id="category" name="category" required>
                   <option value="">Select a category</option>
-                  <% jobCategories.forEach(function (c) { %>
+                  <% categories.forEach(function (c) { %>
                     <option value="<%= c %>" <%= form.category === c ? 'selected' : '' %>><%= c %></option>
                   <% }); %>
                 </select>
