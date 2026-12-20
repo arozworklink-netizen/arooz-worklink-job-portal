@@ -85,7 +85,6 @@ before(async () => {
 
 after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
-  if (portal && portal.store) portal.store.close();
   if (dataDir) fs.rmSync(dataDir, { recursive: true, force: true });
 });
 
@@ -150,7 +149,7 @@ test('company registration, approval workflow, and job posting', async () => {
   const profile = await company.post('/company/profile', {
     company_name: 'Al Noor Contracting',
     industry: 'Construction',
-    company_size: '11-50',
+
     website: 'https://alnoor.test',
     city: 'Riyadh',
     address: 'King Fahd Road',
